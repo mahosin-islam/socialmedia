@@ -1,4 +1,4 @@
-import { mutation } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { authComponent } from "./auth";
 
@@ -24,3 +24,13 @@ export const createPost = mutation({
         return blogArticle;
     },
 });
+
+
+export const getPosts = query({
+    args: {},
+    handler: async (ctx ) => {
+         const post = await ctx.db.query("post").order("desc").collect();
+         return post;
+    },
+
+})
